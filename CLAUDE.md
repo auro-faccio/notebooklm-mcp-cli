@@ -283,6 +283,53 @@ When adding new features:
 - Community credits with contributor GitHub handles and PR/issue links (e.g. "Thanks to **@username** for …")
 - DO NOT claim CHANGELOG.md was updated without verifying the file was actually modified in the commit
 
+## Workflow Orchestration
+
+Operating principles for Claude Code sessions on this repo, beyond the mechanics already covered above.
+
+### 1. Plan Before Non-Trivial Work
+- Enter plan mode for any task with 3+ steps or an architectural decision.
+- If something goes wrong mid-task, stop and re-plan immediately rather than pushing through the error.
+- Plan verification steps too, not just the build steps.
+- Write a short spec up front to cut down on ambiguity before touching code.
+
+### 2. Subagent Strategy
+- Use subagents freely to keep the main context window clean.
+- Delegate research, exploration, and parallel analysis to subagents.
+- One focused task per subagent.
+
+### 3. Self-Improvement Loop
+- After any user correction, record the lesson in `tasks/lessons.md`.
+- Write it as a rule for future sessions, aimed at preventing the same mistake.
+- Re-read `tasks/lessons.md` at the start of a session before working on this project.
+
+### 4. Verify Before Marking Done
+- Never call a task complete without proving it works (run tests, check logs, exercise the behavior).
+- When relevant, diff behavior between `main` and the change.
+- Ask: would a senior engineer sign off on this?
+
+### 5. Elegance, Balanced
+- For non-trivial changes, pause and ask "is there a more elegant way?" before finishing.
+- If something feels hacky, redo it properly rather than shipping the workaround.
+- Skip this for simple, obvious fixes — don't over-engineer.
+
+### 6. Autonomous Bug Fixing
+- Given a bug report, fix it — don't ask for step-by-step guidance.
+- Read logs, errors, and failing tests, then resolve them without requiring the user to context-switch.
+- Fix CI failures proactively, without being asked.
+
+### Task Management
+- Plan first: write the plan to `tasks/todo.md` with checkable items.
+- Mark items done as you go; don't batch updates to the end.
+- Give a high-level summary of changes at each step.
+- Add a review section to `tasks/todo.md` documenting the outcome.
+- Capture lessons in `tasks/lessons.md` after corrections.
+
+### Core Principles
+- **Simplicity first**: make every change as small as possible; minimal code impact.
+- **No laziness**: find root causes, no temporary patches, senior-engineer standards.
+- **Minimal impact**: touch only what's necessary; avoid introducing new bugs.
+
 ## License
 
 MIT License
